@@ -1,3 +1,4 @@
 #!/bin/bash
 
-killall -0 hostapd &> /dev/null
+# Runs in the container; the host's /var/run links to /tmp, so check it from the host root
+chroot /host /bin/bash -c 'test -f /var/run/captive-portal/running'
