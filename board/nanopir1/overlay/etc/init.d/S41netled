@@ -25,8 +25,8 @@ function is_network_ok() {
     ip route | grep -q default
 }
 
-function is_hostapd_running() {
-    killall -0 hostapd &> /dev/null
+function is_captive_portal_running() {
+    test -f /var/run/captive-portal/running
 }
 
 function is_qtoggleserver_running() {
@@ -37,7 +37,7 @@ function watch_captive_portal_mode() {
     cp_mode=false
     blink_on=0
     while true; do
-        if is_hostapd_running && is_qtoggleserver_running; then
+        if is_captive_portal_running && is_qtoggleserver_running; then
             cp_mode=true
             test ${blink_on} == 1 && turn_off || turn_on
             blink_on=$(( 1- blink_on ))
