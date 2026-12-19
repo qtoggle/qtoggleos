@@ -39,6 +39,8 @@ core = {
             "description": "The serial number of the device"
             "type": "string"
             "get_cmd": "/host/usr/libexec/qtoggleserver/qs-serial-number"
+            "group": "General"
+            "order": 160
         }
     ]
 }
