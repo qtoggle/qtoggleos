@@ -14,7 +14,7 @@ if [[ "${latest_version}" != "${current_version}" ]]; then
         cat /data/etc/docker-compose.env | grep -vE ^QTOGGLESERVER_VERSION= > /data/etc/docker-compose.env.new
         mv /data/etc/docker-compose.env.new /data/etc/docker-compose.env
     fi
-    echo "${line}" > /data/etc/docker-compose.env
+    echo "${line}" >> /data/etc/docker-compose.env
     service dockercompose pull
     exit 1  # reboot needed
 fi
